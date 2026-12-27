@@ -1,7 +1,9 @@
 # Mark archived Gmail messages as read
 
+**Version 1.0.0** · [Check your installed version](#update-or-stop)
+
 Archive an unread email in Gmail and it will be marked as read at the next
-check, usually within **five minutes**. You can close your browser after setup.
+check, usually within **one minute**. You can close your browser after setup.
 Messages already in your archive stay untouched, and new replies in your inbox
 stay unread.
 
@@ -48,8 +50,11 @@ check, select **markArchivedRead** in Apps Script and click **Run**.
 
 ### Update or stop
 
-- **Update** — Open your existing project in [Apps Script](https://script.google.com/home).
-  Replace the contents of `Code.gs` with the latest [Archive.js](src/Archive.js),
+Open your project in [Apps Script](https://script.google.com/home) and look at
+the first line of `Code.gs`. Compare its version number with the one at the top
+of this page. If yours is lower or has no version number, an update is available.
+
+- **Update** — Replace the contents of `Code.gs` with the latest [Archive.js](src/Archive.js),
   save and run **install** again. This replaces the timer and keeps your progress.
 - **Stop** — In the same project, open **Triggers**, click **⋮** beside
   `markArchivedRead` and choose **Delete trigger**. Messages already marked
@@ -74,7 +79,8 @@ Use this workflow instead of the browser installation above.
    The manifest enables the advanced Gmail service. For a custom Cloud project,
    also enable the Gmail API in that project.
 
-Edit `src/` and run `npm run push`. This runs the local mock tests and replaces
+When releasing an update, bump the version at the top of both `src/Archive.js`
+and this README. Run `npm run push`. This runs the local tests and replaces
 the remote project files with the contents of `src/`. Keep edits in Git.
 The timer runs the latest saved code. To change the interval, set
 `INTERVAL_MINUTES` to 1, 5, 10, 15 or 30, push and run `install` again.
@@ -85,7 +91,7 @@ Reinstalling preserves the checkpoint. To stop, delete the timer under **Trigger
 ### Cost and limits
 
 - An idle check makes one [history request](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.history/list).
-  At five minutes this is about 288 calls or 576 [Gmail quota units](https://developers.google.com/workspace/gmail/api/guides/quotas)
+  At one check per minute this is about 1,440 calls or 2,880 [Gmail quota units](https://developers.google.com/workspace/gmail/api/guides/quotas)
   per day. Idle checks with unchanged history skip the checkpoint write.
 - When needed, the script searches unread mail outside the inbox, excluding
   drafts, snoozed mail, spam and trash. It requests IDs only, 500 per page,

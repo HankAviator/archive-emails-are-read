@@ -4,6 +4,12 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const source = fs.readFileSync('src/Archive.js', 'utf8');
 
+test('the browser installer and README show the same version', () => {
+  const version = source.match(/^\/\/ Version (\d+\.\d+\.\d+)\r?\n/);
+  assert.ok(version, 'Expected a version on the first line of Archive.js');
+  assert.ok(fs.readFileSync('README.md', 'utf8').includes(`**Version ${version[1]}**`));
+});
+
 function fixture() {
   const state = new Map();
   const writes = [];

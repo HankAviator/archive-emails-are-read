@@ -1,3 +1,6 @@
+// Version 1.0.0
+// Check for updates at https://github.com/HankAviator/archive-emails-are-read#update-or-stop
+
 const INTERVAL_MINUTES = 1;
 
 function install() {
