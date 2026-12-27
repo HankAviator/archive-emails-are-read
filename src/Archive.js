@@ -1,4 +1,4 @@
-const INTERVAL_MINUTES = 5;
+const INTERVAL_MINUTES = 1;
 
 function install() {
   const state = PropertiesService.getUserProperties();
