@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "setup": "clasp create-script --title \"Archive emails as read\" --rootDir .bootstrap && node -e \"const c = require('./.clasp.json'); c.rootDir = 'src'; require('node:fs').writeFileSync('.clasp.json', JSON.stringify(c, null, 2))\"",
+    "push": "npm test && clasp push --force"
+  },
+  "devDependencies": {
+    "@google/clasp": "3.4.1"
+  }
+}
